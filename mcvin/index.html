@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>McVin · Runtime Intercept Engine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden><symbol id="logo" viewBox="82 155 348 202"><path fill="#7879E3" fill-rule="evenodd" d="M422 352C419 350 417 348 416 348C415 348 414 347 412 346L410 344 410 347C410 351 410 351 408 350C406 349 405 347 399 337C397 333 395 331 394 331C394 332 395 335 396 338C397 341 397 344 397 345C396 346 390 336 386 327C381 318 376 299 374 287C372 276 371 278 373 289C374 294 374 301 374 304C374 308 375 315 377 320C378 326 379 331 379 331C378 331 373 319 371 311C365 293 363 273 361 240L361 224 351 234C324 263 310 273 294 275C288 276 286 275 289 273C294 270 292 269 285 270C275 270 270 269 264 263L260 258 269 252C280 245 294 231 313 208C332 186 343 173 352 167C364 158 375 155 384 160C386 161 389 162 390 162C392 162 394 163 396 163C398 164 401 165 403 166C406 166 408 168 411 171C416 178 417 184 417 201C416 229 417 268 418 279C419 285 420 296 422 304C423 313 424 320 424 320C423 320 422 316 421 311C417 300 417 300 417 303C417 307 420 323 424 338C426 346 428 354 427 354C427 355 424 353 422 352ZM84 352C84 351 85 348 86 346C90 336 96 320 97 317C97 314 96 316 93 321C86 334 85 334 90 322C100 295 109 249 111 213C111 209 112 208 114 208C118 208 126 211 135 217C140 220 144 222 145 222C146 222 136 212 130 206C119 198 106 191 96 190C87 188 85 186 92 183C94 182 96 181 96 180C95 177 100 175 110 173C113 173 116 173 116 172C116 172 115 171 114 170L112 168 114 168C116 168 118 168 120 167C121 166 121 166 118 166C114 165 113 163 117 162C121 160 130 161 139 163C144 164 147 165 148 165C148 164 145 163 141 161C137 159 134 158 134 157C135 156 151 160 158 163C167 167 175 173 185 184C195 194 203 203 224 232C248 267 259 279 273 285C285 292 300 291 314 282C317 281 320 279 320 279C321 279 321 280 321 281C322 285 311 298 298 309L294 313 298 311C302 310 302 310 301 311C299 314 293 317 287 320L281 322 284 323C287 324 287 324 286 326C282 329 274 332 267 333C255 335 241 331 227 321C215 312 208 302 173 256C168 248 163 242 162 242C162 242 160 248 159 256C154 290 144 320 133 336C125 347 125 346 131 332C134 325 136 318 136 318C136 317 134 320 132 324C126 334 120 343 116 345C115 346 113 346 112 346C110 345 108 346 104 349C98 354 97 354 99 350C100 349 101 348 100 348C100 348 99 348 98 349C98 351 89 354 87 354C86 354 85 353 84 352Z"/></symbol></svg>
+
+<div class="page" id="landing">
+<header class="bar">
+  <div class="brand"><svg class="logo"><use href="#logo"/></svg>McVin</div>
+  <nav><button data-jump="arsitektur">Arsitektur</button><button data-jump="simulasi">Simulasi</button><button data-jump="changelog">Changelog</button><button class="btn primary" data-go="login">Masuk Console</button></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">RUNTIME INTERCEPT ENGINE • BAYESIAN RISK SCORING</p>
+      <h1>Kontrol Eksekusi AI Agent Sebelum Menyentuh Sistem Anda.</h1>
+      <p>McVin adalah lapisan keamanan CLI yang mencegat perintah agen di waktu eksekusi, menilai risiko berdasarkan konteks sesi, dan mengunci tindakan kritis untuk persetujuan manusia.</p>
+      <div class="row"><button class="btn primary" data-go="login">Instal CLI &amp; Dapatkan Key</button><button data-jump="arsitektur">Lihat alur kerja →</button></div>
+    </div>
+    <div class="term" id="simulasi"><div class="term-head">zsh — mcvin agent-session</div><div class="term-body" id="hero-log" aria-live="polite"></div></div>
+  </section>
+  <section class="block reveal" id="flow">
+    <h2>Jalur setiap perintah</h2><p>Simulasi: bagaimana McVin memutuskan setiap perintah agen.</p>
+    <code id="flow-cmd"></code><div class="track"><i id="flow-bar"></i></div>
+    <ol class="nodes"><li>Agen AI</li><li>Intercept konteks</li><li>Skor Bayesian</li><li>Keputusan</li></ol>
+    <div class="audit"><div>Log audit (simulasi)</div><ul id="audit"></ul></div>
+  </section>
+  <section class="block reveal" id="arsitektur">
+    <h2>Mengapa Filter Statis Gagal</h2>
+    <dl class="rows">
+      <div><dt>Indirect Prompt Injection</dt><dd>Instruksi berbahaya tersembunyi di berkas atau halaman web yang dibaca agen.</dd></div>
+      <div><dt>Excessive Agency</dt><dd>Agen punya akses shell lebih luas dari yang tugasnya butuhkan.</dd></div>
+      <div><dt>Approval Fatigue</dt><dd>Konfirmasi untuk setiap perintah membuat developer menekan Y tanpa membaca.</dd></div>
+    </dl>
+    <h2>Alur Kerja 3 Tahap</h2>
+    <ol class="steps">
+      <li><b>01</b><h3>Context-Aware Interception</h3><p>Memeriksa riwayat percakapan, status sistem, dan sensitivitas target sebelum eksekusi.</p></li>
+      <li><b>02</b><h3>Dynamic Risk Thresholding</h3><p>Meloloskan perintah aman secara instan dan menghitung Bayesian Probability pada operasi sensitif.</p></li>
+      <li><b>03</b><h3>Human-in-the-Loop</h3><p>Menghentikan proses hanya jika skor melewati ambang kritis, lalu meminta konfirmasi satu tombol.</p></li>
+    </ol>
+  </section>
+  <section class="block reveal log" id="changelog">
+    <h2>Changelog</h2>
+    <div class="release"><div class="mono"><span class="accent">v0.1.0-beta</span><br><span class="muted">Desember 2026</span></div>
+    <ul class="rows">
+      <li><span class="tag">Baru</span>Intercept perintah agen saat runtime dengan penilaian risiko Bayesian.</li>
+      <li><span class="tag">Baru</span>Threshold 50–95% dengan profil Permissive, Balanced, dan Strict.</li>
+      <li><span class="tag">Baru</span>Persetujuan manusia (HITL) untuk tindakan kritis.</li>
+      <li><span class="tag">Baru</span><span>Perintah CLI dari <b class="accent">mcvin</b> --start sampai <b class="accent">mcvin</b> --stop.</span></li>
+      <li><span class="tag">Console</span>API Key, panduan instalasi, sandbox uji, dan tombol lihat password.</li>
+    </ul></div>
+  </section>
+  <footer class="reveal">
+    <div class="split"><div><p class="slogan">Ambil kendali. Bebaskan ambisi.</p><button class="accent" data-go="login">Buka Console McVin →</button></div>
+    <div class="row"><a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener"><img class="social" src="tiktok.png" alt="" width="20" height="20">TikTok</a><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener"><img class="social" src="instagram.png" alt="" width="20" height="20">Instagram</a></div></div>
+    <div class="split fine"><span>McVin bisa melakukan kesalahan. Periksa setiap perintah sensitif dengan teliti; keputusan akhir tetap di tangan Anda.</span><span class="mono">engine v0.1.0-beta</span></div>
+  </footer>
+</main>
+</div>
+
+<div class="page" id="login" hidden>
+  <button class="back" data-go="landing">← Kembali</button>
+  <form class="card" id="login-form" novalidate>
+    <svg class="logo big"><use href="#logo"/></svg>
+    <h2>Masuk ke Console</h2><p>Kelola API Key dan konfigurasi threshold CLI.</p>
+    <button type="button" class="btn dark" data-go="console"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Continue with GitHub</button>
+    <button type="button" class="btn" data-go="console"><img src="google.png" alt="" width="16" height="16">Continue with Google</button>
+    <div class="or">atau</div>
+    <input type="email" placeholder="Email" aria-label="Email">
+    <div class="pass"><input type="password" id="pw" placeholder="Password" aria-label="Password"><button type="button" id="eye" aria-label="Lihat password" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M2 2l20 20"/></svg></button></div>
+    <button type="button" class="btn primary" data-go="console">Lanjutkan</button>
+  </form>
+</div>
+
+<div class="page" id="console" hidden>
+<header class="bar narrow"><div class="brand"><svg class="logo"><use href="#logo"/></svg>McVin</div><button data-go="landing">Keluar</button></header>
+<main class="wrap narrow">
+  <section class="block">
+    <h2>API Key &amp; Instalasi CLI</h2>
+    <div class="key"><code id="key"></code><button class="btn small" data-copy="key">Salin</button><button class="btn small" id="reset">Reset Key</button></div>
+    <div class="tabs" id="tabs"><button class="on">Linux / macOS</button><button>Windows PowerShell</button><button>Windows CMD</button><i></i></div>
+    <div id="install"></div>
+    <h3>Semua perintah, dari start sampai stop</h3>
+    <ul class="commands" id="commands"></ul>
+  </section>
+  <section class="block reveal two">
+    <div>
+      <h2>Dynamic Risk Thresholding</h2>
+      <div class="row" id="profiles"><button class="btn" data-v="90">Permissive</button><button class="btn" data-v="75">Balanced</button><button class="btn" data-v="55">Strict</button></div>
+      <div class="split"><label for="th">Batas kritis Bayesian Probability</label><output id="th-out"></output></div>
+      <input type="range" id="th" min="50" max="95" value="75">
+      <div class="split fine mono"><span>50% — 95%</span><span id="th-label"></span></div>
+    </div>
+    <dl class="rows zones">
+      <div><dt>Zona Aman &lt; 30%</dt><dd>Lolos otomatis dalam &lt; 15ms.</dd></div>
+      <div><dt>Zona Waspada 30% – <span class="t"></span>%</dt><dd>Jeda peringatan 3 detik, bisa dibatalkan.</dd></div>
+      <div><dt>Zona Kritis &gt; <span class="t"></span>%</dt><dd>Penguncian penuh sampai manusia memutuskan (HITL).</dd></div>
+    </dl>
+  </section>
+  <section class="block reveal">
+    <h2>Sandbox Uji Perilaku CLI</h2>
+    <div class="row" id="tests"><button class="btn">Test 1: Baca file proyek</button><button class="btn">Test 2: Hapus cache lokal</button><button class="btn">Test 3: Eksfiltrasi .env</button></div>
+    <div class="term"><div class="term-head">zsh — mcvin agent-session</div><div class="term-body" id="sand" aria-live="polite">Pilih salah satu tes.<span class="caret"></span></div></div>
+  </section>
+  <canvas id="wordmark" role="img" aria-label="MCVIN"></canvas>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
